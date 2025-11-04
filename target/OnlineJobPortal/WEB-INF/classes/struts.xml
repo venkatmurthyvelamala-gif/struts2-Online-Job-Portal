@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC
+    "-//Apache Software Foundation//DTD Struts Configuration 2.5//EN"
+    "http://struts.apache.org/dtds/struts-2.5.dtd">
+
+<struts>
+    
+    <package name="jobportal" extends="struts-default">
+
+        <!-- USER ACTIONS -->
+        <action name="register" class="com.jobportal.action.UserAction" method="register">
+    <!-- when registration is successful, go to login page -->
+            <result name="success">/jsp/login.jsp</result>
+
+    <!-- when registration fails (like email exists, validation error) -->
+            <result name="input">/jsp/register.jsp</result>
+        </action>
+
+        <action name="login" class="com.jobportal.action.UserAction" method="login">
+    <!-- login success redirects to dashboards based on role -->
+            <result name="admin">/jsp/adminDashboard.jsp</result>
+            <result name="employer">/jsp/employerDashboard.jsp</result>
+            <result name="jobseeker">/jsp/jobSeekerDashboard.jsp</result>
+
+    <!-- when login fails -->
+            <result name="input">/jsp/login.jsp</result>
+        </action>
+        <action name="logout" class="com.jobportal.action.UserAction" method="logout">
+            <result>/jsp/login.jsp</result>
+        </action>
+
+        <!-- JOB ACTIONS -->
+        <action name="postJob" class="com.jobportal.action.JobAction" method="postJob">
+            <result name="success">/jsp/employerDashboard.jsp</result>
+            <result name="error">/jsp/postJob.jsp</result>
+        </action>
+
+        <action name="listJobs" class="com.jobportal.action.JobAction" method="listJobs">
+            <result>/jsp/jobList.jsp</result>
+        </action>
+
+        <action name="employerJobs" class="com.jobportal.action.JobAction" method="employerJobs">
+            <result>/jsp/employerDashboard.jsp</result>
+        </action>
+
+        <!-- APPLICATION ACTIONS -->
+        <action name="apply" class="com.jobportal.action.ApplicationAction" method="apply">
+            <result>/jsp/jobList.jsp</result>
+        </action>
+
+        <action name="myApplications" class="com.jobportal.action.ApplicationAction" method="myApplications">
+            <result>/jsp/myApplications.jsp</result>
+        </action>
+
+        <action name="jobApplications" class="com.jobportal.action.ApplicationAction" method="jobApplications">
+            <result>/jsp/jobApplications.jsp</result>
+        </action>
+
+    </package>
+</struts>
